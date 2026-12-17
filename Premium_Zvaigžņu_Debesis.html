@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Zvaigžņu Debesis</title>
+
+    <!-- PWA un pilnekrāna režīma metadati -->
+    <meta name="apple-mobile-web-app-title" content="Zvaigžņu Debesis">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#050712">
+
+    <!-- Iebūvēta SVG lietotnes ikona (Favicon un Apple Touch Icon) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='45%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23162044'/%3E%3Cstop offset='55%25' stop-color='%23090d20'/%3E%3Cstop offset='100%25' stop-color='%2303050c'/%3E%3C/radialGradient%3E%3CradialGradient id='glow' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23fef3c7' stop-opacity='0.95'/%3E%3Cstop offset='35%25' stop-color='%23fde68a' stop-opacity='0.35'/%3E%3Cstop offset='100%25' stop-color='%23090d20' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Ccircle cx='256' cy='256' r='165' fill='url(%23glow)'/%3E%3Cpath d='M256 76 C264 204 308 248 436 256 C308 264 264 308 256 436 C248 308 204 264 76 256 C204 248 248 204 256 76 Z' fill='%23fffbeb'/%3E%3Ccircle cx='256' cy='256' r='24' fill='%23ffffff'/%3E%3Ccircle cx='120' cy='128' r='5' fill='%23e0f2fe' opacity='0.9'/%3E%3Ccircle cx='392' cy='136' r='6' fill='%23fef3c7' opacity='0.85'/%3E%3Ccircle cx='378' cy='386' r='4.5' fill='%23bae6fd' opacity='0.8'/%3E%3Ccircle cx='144' cy='372' r='5.5' fill='%23fde68a' opacity='0.75'/%3E%3Ccircle cx='178' cy='96' r='3' fill='%23ffffff' opacity='0.6'/%3E%3Ccircle cx='424' cy='312' r='3.5' fill='%23ffffff' opacity='0.55'/%3E%3Ccircle cx='92' cy='292' r='3' fill='%23c7d2fe' opacity='0.65'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='45%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23162044'/%3E%3Cstop offset='55%25' stop-color='%23090d20'/%3E%3Cstop offset='100%25' stop-color='%2303050c'/%3E%3C/radialGradient%3E%3CradialGradient id='glow' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23fef3c7' stop-opacity='0.95'/%3E%3Cstop offset='35%25' stop-color='%23fde68a' stop-opacity='0.35'/%3E%3Cstop offset='100%25' stop-color='%23090d20' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Ccircle cx='256' cy='256' r='165' fill='url(%23glow)'/%3E%3Cpath d='M256 76 C264 204 308 248 436 256 C308 264 264 308 256 436 C248 308 204 264 76 256 C204 248 248 204 256 76 Z' fill='%23fffbeb'/%3E%3Ccircle cx='256' cy='256' r='24' fill='%23ffffff'/%3E%3Ccircle cx='120' cy='128' r='5' fill='%23e0f2fe' opacity='0.9'/%3E%3Ccircle cx='392' cy='136' r='6' fill='%23fef3c7' opacity='0.85'/%3E%3Ccircle cx='378' cy='386' r='4.5' fill='%23bae6fd' opacity='0.8'/%3E%3Ccircle cx='144' cy='372' r='5.5' fill='%23fde68a' opacity='0.75'/%3E%3Ccircle cx='178' cy='96' r='3' fill='%23ffffff' opacity='0.6'/%3E%3Ccircle cx='424' cy='312' r='3.5' fill='%23ffffff' opacity='0.55'/%3E%3Ccircle cx='92' cy='292' r='3' fill='%23c7d2fe' opacity='0.65'/%3E%3C/svg%3E">
+
+    <!-- Dinamiski ģenerēts Web App Manifest (PWA atbalsts vienā failā) -->
+    <script>
+        (function () {
+            const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='45%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23162044'/%3E%3Cstop offset='55%25' stop-color='%23090d20'/%3E%3Cstop offset='100%25' stop-color='%2303050c'/%3E%3C/radialGradient%3E%3CradialGradient id='glow' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23fef3c7' stop-opacity='0.95'/%3E%3Cstop offset='35%25' stop-color='%23fde68a' stop-opacity='0.35'/%3E%3Cstop offset='100%25' stop-color='%23090d20' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Ccircle cx='256' cy='256' r='165' fill='url(%23glow)'/%3E%3Cpath d='M256 76 C264 204 308 248 436 256 C308 264 264 308 256 436 C248 308 204 264 76 256 C204 248 248 204 256 76 Z' fill='%23fffbeb'/%3E%3Ccircle cx='256' cy='256' r='24' fill='%23ffffff'/%3E%3Ccircle cx='120' cy='128' r='5' fill='%23e0f2fe' opacity='0.9'/%3E%3Ccircle cx='392' cy='136' r='6' fill='%23fef3c7' opacity='0.85'/%3E%3Ccircle cx='378' cy='386' r='4.5' fill='%23bae6fd' opacity='0.8'/%3E%3Ccircle cx='144' cy='372' r='5.5' fill='%23fde68a' opacity='0.75'/%3E%3Ccircle cx='178' cy='96' r='3' fill='%23ffffff' opacity='0.6'/%3E%3Ccircle cx='424' cy='312' r='3.5' fill='%23ffffff' opacity='0.55'/%3E%3Ccircle cx='92' cy='292' r='3' fill='%23c7d2fe' opacity='0.65'/%3E%3C/svg%3E";
+            const manifest = {
+                name: 'Zvaigžņu Debesis',
+                short_name: 'Zvaigznes',
+                start_url: '.',
+                display: 'standalone',
+                background_color: '#050712',
+                theme_color: '#050712',
+                icons: [
+                    { src: iconSvg, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+            const link = document.createElement('link');
+            link.rel = 'manifest';
+            link.href = URL.createObjectURL(blob);
+            document.head.appendChild(link);
+        })();
+    </script>
+    <style>
+        /* Pilnīgs atiestatījums un pilnekrāna pielāgojums telefonam */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 45%, #0d1229 0%, #070b1a 48%, #020308 100%);
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* Pilnekrāna audekls */
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        /* Diskrēta sākotnējā norāde ekrāna centrā */
+        #hint {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: rgba(241, 245, 249, 0.55);
+            font-size: 0.95rem;
+            font-weight: 300;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            pointer-events: none;
+            text-align: center;
+            width: 85%;
+            max-width: 420px;
+            line-height: 1.6;
+            transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1), transform 1.4s ease;
+            text-shadow: 0 0 24px rgba(186, 230, 253, 0.45);
+        }
+
+        #hint.hidden {
+            opacity: 0;
+            transform: translate(-50%, -54%);
+        }
+
+        /* Mazā peldošā poga vadības paneļa atvēršanai */
+        #togglePanelBtn {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 50;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(10, 14, 30, 0.48);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(226, 232, 240, 0.18);
+            color: rgba(241, 245, 249, 0.88);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        #togglePanelBtn:hover,
+        #togglePanelBtn:active {
+            background: rgba(20, 28, 56, 0.72);
+            border-color: rgba(253, 230, 138, 0.45);
+            transform: scale(1.06);
+        }
+
+        /* Paslēpjamais stikla efekta vadības panelis */
+        #controlPanel {
+            position: fixed;
+            top: 68px;
+            right: 16px;
+            z-index: 45;
+            width: min(305px, calc(100vw - 32px));
+            max-height: calc(100vh - 90px);
+            overflow-y: auto;
+            background: rgba(7, 11, 26, 0.76);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(226, 232, 240, 0.14);
+            border-radius: 20px;
+            padding: 18px;
+            color: #f8fafc;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transform: translateY(-10px) scale(0.96);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #controlPanel.open {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.1);
+        }
+
+        .panel-title {
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            color: #f1f5f9;
+        }
+
+        .close-btn {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            padding: 4px;
+            display: flex;
+            border-radius: 8px;
+            transition: color 0.15s ease, background 0.15s ease;
+        }
+
+        .close-btn:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .control-group {
+            margin-bottom: 14px;
+        }
+
+        .control-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.74rem;
+            color: #cbd5e1;
+            margin-bottom: 7px;
+            font-weight: 500;
+        }
+
+        .control-value {
+            color: #fde68a;
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+        }
+
+        .segmented-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .palette-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .seg-btn {
+            padding: 7px 6px;
+            border-radius: 10px;
+            font-size: 0.71rem;
+            font-weight: 500;
+            color: #cbd5e1;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .seg-btn:hover {
+            color: #fff;
+            background: rgba(30, 41, 59, 0.85);
+        }
+
+        .seg-btn.active {
+            color: #fff;
+            background: rgba(253, 230, 138, 0.16);
+            border-color: rgba(253, 230, 138, 0.55);
+            box-shadow: 0 0 14px rgba(253, 230, 138, 0.15);
+        }
+
+        /* Smalki premium slīdņi */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.25);
+            outline: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #fef3c7;
+            box-shadow: 0 0 12px rgba(253, 230, 138, 0.8);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* Pārslēdzēji (Toggle switches) */
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7px 0;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 22px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider-switch {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: rgba(30, 41, 59, 0.9);
+            border-radius: 999px;
+            transition: 0.22s;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+        }
+
+        .slider-switch::before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 2px;
+            bottom: 2px;
+            background-color: #e2e8f0;
+            border-radius: 50%;
+            transition: 0.22s;
+        }
+
+        .switch input:checked + .slider-switch {
+            background-color: rgba(253, 230, 138, 0.35);
+            border-color: rgba(253, 230, 138, 0.7);
+        }
+
+        .switch input:checked + .slider-switch::before {
+            transform: translateX(18px);
+            background-color: #fffbeb;
+        }
+
+        /* Atiestatīšanas poga */
+        .action-btn {
+            width: 100%;
+            margin-top: 8px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(226, 232, 240, 0.18);
+            background: rgba(15, 23, 42, 0.8);
+            color: #f1f5f9;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .action-btn:hover,
+        .action-btn:active {
+            background: rgba(253, 230, 138, 0.16);
+            border-color: rgba(253, 230, 138, 0.55);
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="skyCanvas"></canvas>
+    <div id="hint">Pieskaries ekrānam, lai vadītu zvaigznes</div>
+
+    <!-- Mazā peldošā poga vadības paneļa atvēršanai -->
+    <button id="togglePanelBtn" type="button" aria-label="Atvērt vadības paneli" title="Vadības panelis">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+        </svg>
+    </button>
+
+    <!-- Paslēpjamais stikla efekta vadības panelis -->
+    <aside id="controlPanel" aria-label="Zvaigžņu vadības panelis">
+        <div class="panel-header">
+            <span class="panel-title">Debess iestatījumi</span>
+            <button id="closePanelBtn" class="close-btn" type="button" aria-label="Aizvērt paneli">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <!-- 1. Mijiedarbības režīms -->
+        <div class="control-group">
+            <div class="control-label"><span>Mijiedarbības režīms</span></div>
+            <div class="segmented-group">
+                <button type="button" class="seg-btn mode-btn active" data-mode="gravity">Gravitācija</button>
+                <button type="button" class="seg-btn mode-btn" data-mode="repel">Atgrūšana</button>
+                <button type="button" class="seg-btn mode-btn" data-mode="vortex">Virpulis</button>
+            </div>
+        </div>
+
+        <!-- 2. Zvaigžņu skaits -->
+        <div class="control-group">
+            <div class="control-label">
+                <span>Zvaigžņu skaits</span>
+                <span id="starCountVal" class="control-value">135</span>
+            </div>
+            <input type="range" id="starCountSlider" min="50" max="240" step="5" value="135">
+        </div>
+
+        <!-- 3. Gravitācijas spēks -->
+        <div class="control-group">
+            <div class="control-label">
+                <span>Gravitācijas spēks</span>
+                <span id="forceVal" class="control-value">1.0x</span>
+            </div>
+            <input type="range" id="forceSlider" min="0.4" max="2.5" step="0.1" value="1.0">
+        </div>
+
+        <!-- 4. Ātrums -->
+        <div class="control-group">
+            <div class="control-label">
+                <span>Ātrums</span>
+                <span id="speedVal" class="control-value">1.0x</span>
+            </div>
+            <input type="range" id="speedSlider" min="0.1" max="3.0" step="0.1" value="1.0">
+        </div>
+
+        <!-- 5. Krāsu palete -->
+        <div class="control-group">
+            <div class="control-label"><span>Krāsu palete</span></div>
+            <div class="palette-group">
+                <button type="button" class="seg-btn palette-btn active" data-palette="classic">Kosmoss</button>
+                <button type="button" class="seg-btn palette-btn" data-palette="gold">Zelta nakts</button>
+                <button type="button" class="seg-btn palette-btn" data-palette="aurora">Ziemeļblāzma</button>
+                <button type="button" class="seg-btn palette-btn" data-palette="quartz">Kvarcs</button>
+            </div>
+        </div>
+
+        <!-- 5. Pārslēgi -->
+        <div class="toggle-row">
+            <span class="control-label" style="margin-bottom:0;">Zvaigznāju līnijas</span>
+            <label class="switch">
+                <input type="checkbox" id="constellationToggle" checked>
+                <span class="slider-switch"></span>
+            </label>
+        </div>
+
+        <div class="toggle-row">
+            <span class="control-label" style="margin-bottom:0;">Mirgošana / Stari</span>
+            <label class="switch">
+                <input type="checkbox" id="twinkleToggle" checked>
+                <span class="slider-switch"></span>
+            </label>
+        </div>
+
+        <!-- 6. Izkliedēt zvaigznes -->
+        <button id="resetStarsBtn" type="button" class="action-btn">Izkliedēt zvaigznes</button>
+    </aside>
+
+    <script>
+        (function () {
+            const canvas = document.getElementById('skyCanvas');
+            const ctx = canvas.getContext('2d');
+            const hint = document.getElementById('hint');
+
+            // Vadības paneļa elementi
+            const togglePanelBtn = document.getElementById('togglePanelBtn');
+            const closePanelBtn = document.getElementById('closePanelBtn');
+            const controlPanel = document.getElementById('controlPanel');
+            const modeBtns = document.querySelectorAll('.mode-btn');
+            const paletteBtns = document.querySelectorAll('.palette-btn');
+            const starCountSlider = document.getElementById('starCountSlider');
+            const starCountVal = document.getElementById('starCountVal');
+            const forceSlider = document.getElementById('forceSlider');
+            const forceVal = document.getElementById('forceVal');
+            const speedSlider = document.getElementById('speedSlider');
+            const speedVal = document.getElementById('speedVal');
+            const constellationToggle = document.getElementById('constellationToggle');
+            const twinkleToggle = document.getElementById('twinkleToggle');
+            const resetStarsBtn = document.getElementById('resetStarsBtn');
+
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            // Reālistiskas zvaigžņu spektrālās krāsu paletes
+            const PALETTES = {
+                classic: [
+                    { r: 255, g: 255, b: 255 }, // Kristāldzidri balta
+                    { r: 224, g: 242, b: 254 }, // Ledus zila
+                    { r: 199, g: 210, b: 254 }, // Gaiši zilganvioleta
+                    { r: 254, g: 243, b: 199 }  // Siltā šampanieša/zelta
+                ],
+                gold: [
+                    { r: 255, g: 251, b: 235 }, // Silti balta
+                    { r: 254, g: 240, b: 138 }, // Zelta
+                    { r: 253, g: 224, b: 71  }, // Spilgts zelts
+                    { r: 251, g: 191, b: 36  }  // Dzintars
+                ],
+                aurora: [
+                    { r: 209, g: 250, b: 229 }, // Gaišs smaragds
+                    { r: 110, g: 231, b: 183 }, // Smaragda
+                    { r: 125, g: 211, b: 252 }, // Ziemeļblāzmas zila
+                    { r: 196, g: 181, b: 253 }  // Maigi violeta
+                ],
+                quartz: [
+                    { r: 255, g: 255, b: 255 }, // Balta
+                    { r: 252, g: 231, b: 243 }, // Maigi rozā
+                    { r: 249, g: 168, b: 212 }, // Kvarca rozā
+                    { r: 226, g: 232, b: 240 }  // Sudraba
+                ]
+            };
+
+            // Iestatījumi
+            let interactionMode = 'gravity';
+            let currentPalette = 'classic';
+            let targetStarCount = 135;
+            let forceStrength = 1.0;
+            let speedMultiplier = 1.0;
+            let showConstellations = true;
+            let enableTwinkleAndSparks = true;
+
+            // Fizikas konstantes
+            const CONNECTION_DIST = 112;
+            const CONNECTION_DIST_SQ = CONNECTION_DIST * CONNECTION_DIST;
+            const MAX_SPEED = 6.2;
+            const FRICTION = 0.986;
+            const DRIFT_SPEED = 0.28;
+
+            let stars = [];
+            let distantStars = []; // Statiskais, dziļais fona zvaigžņu slānis
+            let attractors = new Map();
+            let hintHidden = false;
+            let time = 0;
+
+            function pickPaletteColor() {
+                const list = PALETTES[currentPalette];
+                return list[Math.floor(Math.random() * list.length)];
+            }
+
+            // Statiskais dziļuma slānis ar sīkām fona zvaigznītēm
+            function createDistantStars() {
+                distantStars = [];
+                const count = Math.min(180, Math.floor((width * height) / 4800));
+                for (let i = 0; i < count; i++) {
+                    distantStars.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        r: Math.random() * 0.85 + 0.25,
+                        a: Math.random() * 0.45 + 0.12,
+                        phase: Math.random() * Math.PI * 2,
+                        speed: Math.random() * 0.015 + 0.005
+                    });
+                }
+            }
+
+            // Interaktīvā zvaigzne
+            class Star {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.prevX = this.x;
+                    this.prevY = this.y;
+
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * DRIFT_SPEED + 0.05;
+                    this.vx = Math.cos(angle) * speed;
+                    this.vy = Math.sin(angle) * speed;
+
+                    // Dažādi izmēri reālistiskai debess hierarhijai
+                    const sizeRoll = Math.random();
+                    if (sizeRoll > 0.86) {
+                        this.radius = Math.random() * 1.4 + 2.1; // Lielas, spožas zvaigznes ar stariem
+                        this.hasSpikes = true;
+                        this.baseAlpha = Math.random() * 0.18 + 0.82;
+                    } else if (sizeRoll > 0.45) {
+                        this.radius = Math.random() * 0.8 + 1.25; // Vidējas zvaigznes
+                        this.hasSpikes = Math.random() > 0.72;
+                        this.baseAlpha = Math.random() * 0.25 + 0.62;
+                    } else {
+                        this.radius = Math.random() * 0.6 + 0.65; // Smalkas zvaigznes
+                        this.hasSpikes = false;
+                        this.baseAlpha = Math.random() * 0.3 + 0.4;
+                    }
+
+                    this.color = pickPaletteColor();
+                    this.twinklePhase = Math.random() * Math.PI * 2;
+                    this.twinkleSpeed = Math.random() * 0.032 + 0.01;
+                }
+
+                update() {
+                    this.prevX = this.x;
+                    this.prevY = this.y;
+
+                    if (attractors.size > 0) {
+                        attractors.forEach((pt) => {
+                            const dx = pt.x - this.x;
+                            const dy = pt.y - this.y;
+                            const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+                            const nx = dx / dist;
+                            const ny = dy / dist;
+
+                            const pull = Math.min(0.95, 190 / (dist + 55)) * forceStrength;
+
+                            if (interactionMode === 'gravity') {
+                                const swirl = dist < 240 ? (1 - dist / 240) * 0.18 * forceStrength : 0;
+                                this.vx += nx * pull - ny * swirl;
+                                this.vy += ny * pull + nx * swirl;
+                            } else if (interactionMode === 'repel') {
+                                const repel = dist < 270 ? ((270 - dist) / 270) * 1.65 * forceStrength : 0;
+                                this.vx -= nx * repel;
+                                this.vy -= ny * repel;
+                            } else if (interactionMode === 'vortex') {
+                                const swirl = pull * 1.35;
+                                this.vx += -ny * swirl + nx * (pull * 0.28);
+                                this.vy += nx * swirl + ny * (pull * 0.28);
+                            }
+                        });
+                    } else {
+                        // Lēna, dabiska dreifēšana bez pieskāriena
+                        const speed = Math.hypot(this.vx, this.vy);
+                        if (speed < DRIFT_SPEED) {
+                            this.vx += (Math.random() - 0.5) * 0.015;
+                            this.vy += (Math.random() - 0.5) * 0.015;
+                        }
+                    }
+
+                    this.vx *= FRICTION;
+                    this.vy *= FRICTION;
+
+                    const speed = Math.hypot(this.vx, this.vy);
+                    if (speed > MAX_SPEED) {
+                        this.vx = (this.vx / speed) * MAX_SPEED;
+                        this.vy = (this.vy / speed) * MAX_SPEED;
+                    }
+
+                    this.x += this.vx * speedMultiplier;
+                    this.y += this.vy * speedMultiplier;
+
+                    // Maiga atlekšana no ekrāna malām
+                    if (this.x < this.radius) {
+                        this.x = this.radius;
+                        this.vx = Math.abs(this.vx) * 0.8;
+                    } else if (this.x > width - this.radius) {
+                        this.x = width - this.radius;
+                        this.vx = -Math.abs(this.vx) * 0.8;
+                    }
+
+                    if (this.y < this.radius) {
+                        this.y = this.radius;
+                        this.vy = Math.abs(this.vy) * 0.8;
+                    } else if (this.y > height - this.radius) {
+                        this.y = height - this.radius;
+                        this.vy = -Math.abs(this.vy) * 0.8;
+                    }
+                }
+
+                draw() {
+                    const { r, g, b } = this.color;
+                    let twinkle = 1;
+                    if (enableTwinkleAndSparks) {
+                        twinkle = 0.72 + 0.28 * Math.sin(time * this.twinkleSpeed + this.twinklePhase);
+                    }
+                    const alpha = this.baseAlpha * twinkle;
+
+                    // Smalka kustības aste (subtle motion trail)
+                    const speed = Math.hypot(this.x - this.prevX, this.y - this.prevY);
+                    if (speed > 0.7) {
+                        ctx.beginPath();
+                        ctx.moveTo(this.prevX, this.prevY);
+                        ctx.lineTo(this.x, this.y);
+                        ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${Math.min(0.45, alpha * 0.35)})`;
+                        ctx.lineWidth = Math.max(0.6, this.radius * 0.55);
+                        ctx.lineCap = 'round';
+                        ctx.stroke();
+                    }
+
+                    // Maigs radiālais mirdzums (halo)
+                    const glowRadius = this.radius * (this.hasSpikes ? 5.2 : 3.2);
+                    const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, glowRadius);
+                    grad.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
+                    grad.addColorStop(0.2, `rgba(${r}, ${g}, ${b}, ${alpha * 0.75})`);
+                    grad.addColorStop(0.55, `rgba(${r}, ${g}, ${b}, ${alpha * 0.14})`);
+                    grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, glowRadius, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Spilgtais kodols
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius * 0.78, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha * 1.15)})`;
+                    ctx.fill();
+
+                    // Smalki 4-staru difrakcijas stari (starburst cross) lielākajām zvaigznēm
+                    if (enableTwinkleAndSparks && this.hasSpikes) {
+                        const spikeLen = this.radius * (5.8 + 1.8 * twinkle);
+                        const spikeThick = Math.max(0.55, this.radius * 0.22);
+
+                        ctx.save();
+                        ctx.translate(this.x, this.y);
+                        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha * 0.75})`;
+
+                        // Horizontālais stars
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, spikeLen, spikeThick, 0, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        // Vertikālais stars
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, spikeThick, spikeLen, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                }
+            }
+
+            function initStars(count) {
+                stars = [];
+                for (let i = 0; i < count; i++) {
+                    stars.push(new Star());
+                }
+            }
+
+            // Elegants kosmosa fons ar gandrīz nemanāmu miglāju
+            function drawBackground() {
+                const bg = ctx.createRadialGradient(
+                    width * 0.5, height * 0.42, 0,
+                    width * 0.5, height * 0.5, Math.max(width, height) * 0.78
+                );
+                bg.addColorStop(0, '#0d1229');
+                bg.addColorStop(0.5, '#070b1a');
+                bg.addColorStop(1, '#020308');
+
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, width, height);
+
+                // Smalks miglāja mirdzums (nebula glow)
+                const n1 = ctx.createRadialGradient(width * 0.25, height * 0.3, 0, width * 0.25, height * 0.3, Math.max(width, height) * 0.42);
+                n1.addColorStop(0, 'rgba(56, 189, 248, 0.035)');
+                n1.addColorStop(1, 'rgba(2, 3, 8, 0)');
+                ctx.fillStyle = n1;
+                ctx.fillRect(0, 0, width, height);
+
+                const n2 = ctx.createRadialGradient(width * 0.78, height * 0.68, 0, width * 0.78, height * 0.68, Math.max(width, height) * 0.45);
+                n2.addColorStop(0, 'rgba(168, 85, 247, 0.032)');
+                n2.addColorStop(1, 'rgba(2, 3, 8, 0)');
+                ctx.fillStyle = n2;
+                ctx.fillRect(0, 0, width, height);
+
+                // Sīkās fona zvaigznes
+                for (let i = 0; i < distantStars.length; i++) {
+                    const ds = distantStars[i];
+                    const tw = enableTwinkleAndSparks ? (0.65 + 0.35 * Math.sin(time * ds.speed + ds.phase)) : 1;
+                    ctx.beginPath();
+                    ctx.arc(ds.x, ds.y, ds.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(226, 232, 240, ${ds.a * tw})`;
+                    ctx.fill();
+                }
+            }
+
+            // Smalkas zvaigznāju (konstelāciju) līnijas
+            function drawConstellations() {
+                const len = stars.length;
+                ctx.lineWidth = 0.55;
+
+                for (let i = 0; i < len; i++) {
+                    const s1 = stars[i];
+                    for (let j = i + 1; j < len; j++) {
+                        const s2 = stars[j];
+                        const dx = s1.x - s2.x;
+                        const dy = s1.y - s2.y;
+                        const distSq = dx * dx + dy * dy;
+
+                        if (distSq < CONNECTION_DIST_SQ) {
+                            const alpha = (1 - Math.sqrt(distSq) / CONNECTION_DIST) * 0.22;
+                            ctx.strokeStyle = `rgba(${s1.color.r}, ${s1.color.g}, ${s1.color.b}, ${alpha})`;
+                            ctx.beginPath();
+                            ctx.moveTo(s1.x, s1.y);
+                            ctx.lineTo(s2.x, s2.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            // Mīksts gaismas oreols pieskāriena punktā
+            function drawAttractors() {
+                attractors.forEach((pt) => {
+                    const grad = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, 95);
+                    grad.addColorStop(0, 'rgba(254, 243, 199, 0.16)');
+                    grad.addColorStop(0.4, 'rgba(186, 230, 253, 0.06)');
+                    grad.addColorStop(1, 'rgba(2, 3, 8, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(pt.x, pt.y, 95, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+            }
+
+            function hideHint() {
+                if (!hintHidden) {
+                    hintHidden = true;
+                    hint.classList.add('hidden');
+                }
+            }
+
+            function resize() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                canvas.style.width = width + 'px';
+                canvas.style.height = height + 'px';
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                createDistantStars();
+                if (stars.length === 0) {
+                    initStars(targetStarCount);
+                } else {
+                    for (let i = 0; i < stars.length; i++) {
+                        if (stars[i].x > width) stars[i].x = Math.random() * width;
+                        if (stars[i].y > height) stars[i].y = Math.random() * height;
+                    }
+                }
+            }
+
+            // --- Galvenais 60fps animācijas cikls ---
+            function animate() {
+                time += speedMultiplier;
+                drawBackground();
+                drawAttractors();
+
+                for (let i = 0; i < stars.length; i++) {
+                    stars[i].update();
+                }
+
+                if (showConstellations) {
+                    drawConstellations();
+                }
+
+                for (let i = 0; i < stars.length; i++) {
+                    stars[i].draw();
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            // --- Multi-touch notikumi telefonam ---
+            canvas.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                hideHint();
+                for (let i = 0; i < e.changedTouches.length; i++) {
+                    const t = e.changedTouches[i];
+                    attractors.set(t.identifier, { x: t.clientX, y: t.clientY });
+                }
+            }, { passive: false });
+
+            canvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                for (let i = 0; i < e.changedTouches.length; i++) {
+                    const t = e.changedTouches[i];
+                    if (attractors.has(t.identifier)) {
+                        attractors.set(t.identifier, { x: t.clientX, y: t.clientY });
+                    }
+                }
+            }, { passive: false });
+
+            function endTouches(e) {
+                for (let i = 0; i < e.changedTouches.length; i++) {
+                    attractors.delete(e.changedTouches[i].identifier);
+                }
+            }
+            canvas.addEventListener('touchend', endTouches);
+            canvas.addEventListener('touchcancel', endTouches);
+
+            // --- Peles notikumi datoram ---
+            canvas.addEventListener('mousedown', (e) => {
+                hideHint();
+                attractors.set('mouse', { x: e.clientX, y: e.clientY });
+            });
+            window.addEventListener('mousemove', (e) => {
+                if (attractors.has('mouse')) {
+                    attractors.set('mouse', { x: e.clientX, y: e.clientY });
+                }
+            });
+            window.addEventListener('mouseup', () => {
+                attractors.delete('mouse');
+            });
+
+            // --- Vadības paneļa notikumi ---
+            togglePanelBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                controlPanel.classList.toggle('open');
+            });
+            closePanelBtn.addEventListener('click', () => {
+                controlPanel.classList.remove('open');
+            });
+
+            modeBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    interactionMode = btn.dataset.mode;
+                    modeBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                });
+            });
+
+            paletteBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    currentPalette = btn.dataset.palette;
+                    paletteBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    for (let i = 0; i < stars.length; i++) {
+                        stars[i].color = pickPaletteColor();
+                    }
+                });
+            });
+
+            starCountSlider.addEventListener('input', (e) => {
+                targetStarCount = parseInt(e.target.value, 10);
+                starCountVal.textContent = targetStarCount;
+                if (stars.length < targetStarCount) {
+                    while (stars.length < targetStarCount) {
+                        stars.push(new Star());
+                    }
+                } else if (stars.length > targetStarCount) {
+                    stars.length = targetStarCount;
+                }
+            });
+
+            forceSlider.addEventListener('input', (e) => {
+                forceStrength = parseFloat(e.target.value);
+                forceVal.textContent = `${forceStrength.toFixed(1)}x`;
+            });
+
+            speedSlider.addEventListener('input', (e) => {
+                speedMultiplier = parseFloat(e.target.value);
+                speedVal.textContent = `${speedMultiplier.toFixed(1)}x`;
+            });
+
+            constellationToggle.addEventListener('change', (e) => {
+                showConstellations = e.target.checked;
+            });
+
+            twinkleToggle.addEventListener('change', (e) => {
+                enableTwinkleAndSparks = e.target.checked;
+            });
+
+            resetStarsBtn.addEventListener('click', () => {
+                initStars(targetStarCount);
+            });
+
+            window.addEventListener('resize', resize);
+
+            window.onload = function () {
+                resize();
+                animate();
+            };
+        })();
+    </script>
+</body>
+</html>
